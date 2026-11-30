@@ -56,6 +56,7 @@ _log = _P(__file__).resolve().parent.parent / "data" / "template_log.json"
 _recent = [x["template"] for x in (_json.loads(_log.read_text()) if _log.exists() else [])][-2:]
 _store = getattr(m, "STORE", "")
 _menu = getattr(m, "MENU_KW", "")
+_sens = len(set(re.findall(r"바삭|쫄깃|쫀득|부드러|촉촉|탱글|꾸덕|고소|담백|삼삼|짭짤|칼칼|얼큰|매콤|새콤|달달|진하|깔끔|느끼|육즙|불맛|불향|향긋|시원|아삭|폭신|크리미|묵직", body)))
 _keep = sum(1 for b in B if b[0] == "p" and len(b) > 2 and b[2].get("keep"))
 _ln = [x for b in B if b[0] == "p" for para in b[1].split("\n") for x in ([m.plain(para)] if (len(b) > 2 and b[2].get("keep")) else [y for y in re.split(r"(?<=[.!?])\s+", m.plain(para)) if y.strip()])]
 _long = sum(1 for x in _ln if len(x) > 60) / max(1, len(_ln))
@@ -78,6 +79,7 @@ checks = [
     ("본문 메인 키워드 2~5회", 2 <= kw_count <= 5, f"{kw_count}회"),
     ("[v5] 이어쓰기(keep) 문단 2개 이하 (T2는 3개)", _keep <= (3 if getattr(m, "TEMPLATE_ID", "") == "T2" else 2), f"{_keep}개"),
     ("[v5] 60자 넘는 줄 20% 이하", _long <= 0.2, f"{_long:.0%}"),
+    ("[v5] 감각어(식감·간·향) 3개 이상", _sens >= 3, f"{_sens}개"),
     ("[v5] 대표 메뉴(MENU_KW) 지정·제목에 포함", bool(_menu) and ns(_menu) in ns(TITLE), _menu or "MENU_KW 없음"),
     ("[v5] 본문 '가게명+대표 메뉴' 2회 이상", _sm >= 2, f"{_sm}회"),
     ("보조 키워드 본문 포함", all(ns(s) in ns(body + TITLE) for s in SUBS), ", ".join(s for s in SUBS if ns(s) not in ns(body + TITLE)) or "모두 포함"),

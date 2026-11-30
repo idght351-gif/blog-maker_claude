@@ -56,6 +56,9 @@ _log = _P(__file__).resolve().parent.parent / "data" / "template_log.json"
 _recent = [x["template"] for x in (_json.loads(_log.read_text()) if _log.exists() else [])][-2:]
 _store = getattr(m, "STORE", "")
 _menu = getattr(m, "MENU_KW", "")
+_keep = sum(1 for b in B if b[0] == "p" and len(b) > 2 and b[2].get("keep"))
+_ln = [x for b in B if b[0] == "p" for para in b[1].split("\n") for x in ([m.plain(para)] if (len(b) > 2 and b[2].get("keep")) else [y for y in re.split(r"(?<=[.!?])\s+", m.plain(para)) if y.strip()])]
+_long = sum(1 for x in _ln if len(x) > 60) / max(1, len(_ln))
 _sm = ns(body).count(ns(_store) + ns(_menu)) if (_store and _menu) else 0
 
 
@@ -73,6 +76,8 @@ checks = [
     ("첫 문장에 메인 키워드", ns(MAIN) in ns(text_first) or ns(MAIN) in ns(" ".join(lines[:3])), lines[1][:30] if len(lines) > 1 else ""),
     ("소제목 1곳 이상에 메인 키워드", any(ns(MAIN) in ns(h) for h in heads), ""),
     ("본문 메인 키워드 2~5회", 2 <= kw_count <= 5, f"{kw_count}회"),
+    ("[v5] 이어쓰기(keep) 문단 2개 이하 (T2는 3개)", _keep <= (3 if getattr(m, "TEMPLATE_ID", "") == "T2" else 2), f"{_keep}개"),
+    ("[v5] 60자 넘는 줄 20% 이하", _long <= 0.2, f"{_long:.0%}"),
     ("[v5] 대표 메뉴(MENU_KW) 지정·제목에 포함", bool(_menu) and ns(_menu) in ns(TITLE), _menu or "MENU_KW 없음"),
     ("[v5] 본문 '가게명+대표 메뉴' 2회 이상", _sm >= 2, f"{_sm}회"),
     ("보조 키워드 본문 포함", all(ns(s) in ns(body + TITLE) for s in SUBS), ", ".join(s for s in SUBS if ns(s) not in ns(body + TITLE)) or "모두 포함"),

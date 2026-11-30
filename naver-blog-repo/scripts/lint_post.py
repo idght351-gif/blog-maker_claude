@@ -18,7 +18,13 @@ text_first = next(plain(b[1]) for b in paras if not plain(b[1]).startswith("["))
 imgs = [n for b in B if b[0] == "img" for n in b[1]]
 heads = [b[1] for b in B if b[0] in ("h", "hq", "hl", "hb")]
 emoji = sum(len(EMO.findall(l)) for l in lines)
-_sl = [x for l in lines for x in re.split(r"(?<=[.!?])\s+", l) if len(x.strip()) > 3]   # 문단을 이어 쓴 글(keep)도 문장 단위로 셈
+def _split_s(l):   # 문장 뒤에 붙인 이모지("…요. 😊")는 앞 문장에 붙여 셈
+    out = []
+    for x in re.split(r"(?<=[.!?])\s+", l):
+        if out and len(re.sub(r"\W", "", x)) == 0: out[-1] += " " + x
+        else: out.append(x)
+    return out
+_sl = [x for l in lines for x in _split_s(l) if len(x.strip()) > 3]   # 문단을 이어 쓴 글(keep)도 문장 단위로 셈
 emoji_ratio = sum(1 for l in _sl if EMO.search(l)) / max(1, len(_sl))
 chars = len(body)
 kw_count = ns(body).count(ns(MAIN)) if MAIN else 0

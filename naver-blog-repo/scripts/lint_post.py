@@ -62,7 +62,7 @@ _log = _P(__file__).resolve().parent.parent / "data" / "template_log.json"
 _recent = [x["template"] for x in (_json.loads(_log.read_text()) if _log.exists() else [])][-2:]
 _store = getattr(m, "STORE", "")
 _menu = getattr(m, "MENU_KW", "")
-_sens = len(set(re.findall(r"바삭|쫄깃|쫀득|부드러|촉촉|탱글|꾸덕|고소|담백|삼삼|짭짤|칼칼|얼큰|매콤|새콤|달달|진하|깔끔|느끼|육즙|불맛|불향|향긋|시원|아삭|폭신|크리미|묵직", body)))
+_sens = len(set(re.findall(r"바삭|쫄깃|쫀득|부드러|촉촉|탱글|꾸덕|고소|담백|삼삼|짭짤|칼칼|얼큰|매콤|새콤|달달|진하|깔끔|느끼|육즙|불맛|불향|향긋|시원|아삭|폭신|크리미|묵직|쫀쫀", body)))
 _keep = sum(1 for b in B if b[0] == "p" and len(b) > 2 and b[2].get("keep"))
 _ln = [x for b in B if b[0] == "p" for para in b[1].split("\n") for x in ([m.plain(para)] if (len(b) > 2 and b[2].get("keep")) else [y for y in re.split(r"(?<=[.!?])\s+", m.plain(para)) if y.strip()])]
 _long = sum(1 for x in _ln if len(x) > 60) / max(1, len(_ln))

@@ -8,7 +8,7 @@ const S = process.env.NAVER_STATE_DIR || require('path').join(__dirname, __dirna
   const page = await ctx.newPage();
   await page.goto('https://admin.blog.naver.com/seoeunjin13/stat/rank_pv', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(8000);
-  const months = ['2026-05-01','2026-06-01','2026-07-01','2026-08-01','2026-09-01','2026-10-01','2026-11-01'];
+  const months = ['2026-05-01','2026-06-01','2026-07-01','2026-08-01','2026-09-01','2026-10-01','2026-11-01','2026-12-01'];
   const total = {}, perMonth = {};
   for (const m of months) {
     const url = `https://blog.stat.naver.com/api/blog/rank/cvContentPc?timeDimension=MONTH&startDate=${m}&exclude=&_=${Date.now()}`;

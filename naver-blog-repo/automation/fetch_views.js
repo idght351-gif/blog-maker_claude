@@ -25,7 +25,7 @@ const S = process.env.NAVER_STATE_DIR || require('path').join(__dirname, __dirna
     }
     console.log(m, `글 ${n}개`, '1위:', rows.title[0]?.slice(0, 25), rows.cv[0]);
   }
-  fs.writeFileSync(require('path').join(__dirname, '..', 'data', '')+'views.json', JSON.stringify(total, null, 1));
+  fs.writeFileSync(require('path').join(__dirname, '..', 'data', 'views.json'), JSON.stringify(total, null, 1));
   console.log('글 수', Object.keys(total).length);
   await b.close();
 })();

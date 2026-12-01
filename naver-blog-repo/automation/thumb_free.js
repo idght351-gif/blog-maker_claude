@@ -20,6 +20,14 @@ if (sp.layout === 'magazine') {
   <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''}"><div class="kick">${esc(sp.kicker || '')}</div><div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div><div class="kt3">${esc(sp.title)}</div></div>
   <div class="foot"><div class="hl3" style="color:${A}">${esc(sp.sub)}</div><div class="line" style="background:${A}"></div>
   <div class="chips3">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i>·</i>')}</div></div>${wm}`;
+} else if (sp.layout === 'mag4') {   // 잡지 표지 강화형: 호수 줄·명조 헤드라인·커버라인·가격 배지·필름 톤
+  body = `<div class="full" style="${bg(0)};filter:contrast(1.06) saturate(1.08) sepia(.08)"></div><div class="grain"></div><div class="gt"></div><div class="gb"></div><div class="frame"></div>
+  <div class="issue"><span>${esc(sp.issueL || '')}</span><span>${esc(sp.issueR || '')}</span></div>
+  <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''};top:70px"><div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div>
+  <div class="rule"><i></i><span>${esc(sp.title)}</span><i></i></div></div>
+  ${(sp.cover || []).map((c, i) => `<div class="cov c${i}"><b style="color:${sp.brand || '#fff'}">${esc(c[0])}</b>${esc(c[1])}</div>`).join('')}
+  ${sp.badge ? `<div class="badge" style="background:${A}">${esc(sp.badge)}</div>` : ''}
+  <div class="foot4"><div class="hl5">${esc(sp.sub)}</div><div class="by">${esc(sp.byline || '')}</div></div>${wm}`;
 } else if (sp.layout === 'mag3') {   // 왼쪽 글 기둥형: 음식은 오른쪽, 글은 왼쪽 어두운 면
   body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gl"></div><div class="frame"></div>
   <div class="col"><div class="kick">${esc(sp.kicker || '')}</div><div class="logo4" style="font-family:'${sp.logoFont || 'Great Vibes'}'">${esc(sp.logo)}</div><div class="kt3">${esc(sp.title)}</div>
@@ -38,7 +46,7 @@ if (sp.layout === 'magazine') {
   <div class="sp" style="left:880px;top:60px">✦</div><div class="sp" style="left:60px;top:560px;font-size:30px">✦</div><div class="sp" style="left:980px;top:620px;font-size:26px">✦</div>${wm}`;
 }
 const html = `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Gowun+Dodum&family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&family=Black+Han+Sans&family=Nanum+Brush+Script&family=Yeon+Sung&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Gowun+Dodum&family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&family=Black+Han+Sans&family=Nanum+Brush+Script&family=Yeon+Sung&family=Nanum+Myeongjo:wght@800&display=block" rel="stylesheet">
 <style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1080px;position:relative;overflow:hidden;background:#222}
 .full{position:absolute;inset:0}.grad{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(15,10,5,.88))}
 .mag{position:absolute;left:60px;right:60px;bottom:70px;color:#fff}.logo{font-size:150px;line-height:1;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.5)}
@@ -65,6 +73,14 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 .line{width:90px;height:5px;margin:18px 0 16px}.chips3{font-family:'Gowun Dodum';font-weight:700;font-size:32px;color:#fff}.chips3 i{font-style:normal;margin:0 14px;opacity:.7}
 .col{position:absolute;left:70px;top:90px;width:500px;color:#fff}.logo4{font-size:120px;line-height:1.05;margin:6px 0}.hl4{font-family:'Black Han Sans';font-size:78px;line-height:1.08}
 .list{margin-top:34px;font-family:'Gowun Dodum';font-weight:700;font-size:34px;line-height:1.6}
+.grain{position:absolute;inset:0;opacity:.07;background:repeating-radial-gradient(circle at 30% 40%,#000 0 1px,transparent 1px 3px)}
+.issue{position:absolute;left:44px;right:44px;top:38px;display:flex;justify-content:space-between;font-family:'Playfair Display';font-style:italic;font-size:22px;letter-spacing:4px;color:rgba(255,255,255,.9)}
+.rule{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:6px}.rule i{display:block;width:70px;height:1.5px;background:rgba(255,255,255,.8)}.rule span{font-family:'Gowun Dodum';font-weight:700;font-size:32px;letter-spacing:4px;color:#fff}
+.cov{position:absolute;width:250px;font-family:'Gowun Dodum';font-weight:700;font-size:26px;line-height:1.35;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}.cov b{display:block;font-family:'Playfair Display';font-style:italic;font-size:30px;letter-spacing:2px}
+.c0{left:48px;top:380px}.c1{right:48px;top:440px;text-align:right}
+.badge{position:absolute;right:56px;top:270px;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Black Han Sans';font-size:34px;line-height:1.1;color:#2b1a10;transform:rotate(10deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.foot4{position:absolute;left:60px;right:60px;bottom:70px;color:#fff}.hl5{font-family:'Nanum Myeongjo';font-weight:800;font-size:86px;line-height:1.08;letter-spacing:-2px;text-shadow:0 4px 16px rgba(0,0,0,.6)}
+.by{margin-top:14px;font-family:'Gowun Dodum';font-weight:700;font-size:28px;letter-spacing:2px;color:rgba(255,255,255,.88)}
 .wm{position:absolute;right:26px;bottom:18px;font-family:'Gowun Dodum';font-size:24px;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>${body}</body></html>`;
 (async () => {

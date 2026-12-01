@@ -110,7 +110,7 @@ checks = [
      ", ".join(sorted(set(re.findall(r"내돈내산|대가\s*없이|대가를\s*받지|협찬[^ ]*\s*받지", TITLE + body + TAGS + str(B))))) or "OK"),
 ]
 # --- v3 추가 점검 (STYLE.md 5-1, 5-2, 6-2, 7) ---
-first_is_img = B[0][0] == "img" or (B[0][0] == "p" and "광고" in B[0][1] and len(B) > 1 and B[1][0] == "img")  # 협찬 글은 광고 링크 다음 사진
+first_is_img = (B[0][0] == "img" and (B[0][1] == ["THUMB"] or not getattr(m, "THUMB_FILE", None))) or (B[0][0] == "p" and "광고" in B[0][1] and len(B) > 1 and B[1][0] == "img")  # 협찬 글은 광고 링크 다음 사진
 # 상위 블로그 문장과 15자 이상 겹침
 research = getattr(m, "RESEARCH_DIR", None)
 copied = []
@@ -135,6 +135,7 @@ has_video = any(b[0] == "video" for b in B)
 
 checks += [
     ("글이 사진으로 시작 (대표 사진)", first_is_img, ""),
+    ("[v5] 맨 위 대표 사진 = 썸네일 (THUMB_FILE + (\"img\", [\"THUMB\"]))", bool(getattr(m, "THUMB_FILE", None)) and B[0] == ("img", ["THUMB"]), getattr(m, "THUMB_FILE", "없음")),
     ("상위 블로그 문장 그대로 옮김 없음", bool(research) and not copied, ", ".join(copied[:3]) or ("조사 폴더 없음" if not research else "OK")),
     ("한 문장 이모지 2개 이하", not over_emoji, ", ".join(over_emoji[:3]) or "OK"),
     ("한 문단 색 1가지", not multi_color, ", ".join(multi_color[:3]) or "OK"),

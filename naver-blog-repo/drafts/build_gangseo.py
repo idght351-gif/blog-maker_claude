@@ -128,6 +128,8 @@ def plain(t):
 
 
 def load(n):
+    if n == "THUMB":   # 2026-12-01 사용자 지시: 글 맨 위 대표 사진 자리에 썸네일(THUMB_FILE)
+        return Image.open(ROOT / THUMB_FILE).convert("RGB")
     im = Image.open(PHOTOS / (f"IMG_{n}" if "." in n else f"IMG_{n}.jpg")).convert("RGB")
     if n in ROTATE:   # 내용이 옆으로 누운 사진(메뉴판 등)은 자르지 않고 사진 자체를 돌림 (사용자 지시 2026-11-13)
         return im.rotate(ROTATE[n], expand=True)

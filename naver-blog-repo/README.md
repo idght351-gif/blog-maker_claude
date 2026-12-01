@@ -71,6 +71,8 @@ node automation/qr_login.js
 | 5. 키워드 | `python3 scripts/keyword_volume.py "지역 맛집" "지역 업종"` | 검색광고 API 월간 검색수 (키 없으면 자동완성) |
 | 6. 초안 작성 | `drafts/build_<가게>.py` (쿠로카메 파일을 복사해서 시작) | `python3 drafts/build_<가게>.py` → 미리보기 HTML |
 | 7. 규칙 점검 | `python3 scripts/lint_post.py drafts/build_<가게>.py` | 27개 항목 통과까지 수정 |
+| 7-1. 썸네일 | `node automation/thumb_free.js drafts/thumbs/<가게>_B1.json drafts/thumbs/final/<가게>_썸네일.jpg` | 크레딧 0. 글 맨 위 대표 사진 자리에 넣음 (`THUMB_FILE`) |
+| 7-2. 사진 준비 | `python3 scripts/make_upload.py drafts/build_<가게>.py drafts/<가게>_upload` | 1600px, 맨 위는 썸네일 |
 | 8. 입력 순서표 | `python3 scripts/make_spec3.py drafts/build_<가게>.py drafts/<가게>_upload drafts/<가게>_spec3.json` | 사진은 1600px로 미리 만들어 둠 |
 | 9. 임시저장 | `node automation/write_draft3.js drafts/<가게>_spec3.json <제목 문구>` | 검증(빠진 줄 0·순서·인용구·장소) 통과 시에만 저장 |
 | 10. 보정 | `automation/fix_draft.js`, `save_draft.js` | 장소·정렬이 빠졌을 때 |

@@ -8,7 +8,7 @@ const img = (p) => 'data:image/' + (p.endsWith('.png') ? 'png' : 'jpeg') + ';bas
 const P = sp.photos.map(img), F = sp.focus || [], A = sp.accent || '#f2c14e';
 const bg = (i) => `background:url(${P[i]}) ${(F[i] || [50, 50]).map(v => v + '%').join(' ')}/cover no-repeat`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
-const wm = `<div class="wm">@은똥이의먹보여행</div>`;
+const wm = sp.corner ? '' : `<div class="wm">@은똥이의먹보여행</div>`;   // corner를 쓰면 워터마크는 오른쪽 위로 옮김
 let body = '';
 if (sp.layout === 'magazine') {
   body = `<div class="full" style="${bg(0)}"></div><div class="grad"></div>

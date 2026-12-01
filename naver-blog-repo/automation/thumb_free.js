@@ -15,6 +15,16 @@ if (sp.layout === 'magazine') {
   <div class="mag"><div class="logo" style="font-family:'${sp.logoFont || 'Great Vibes'}'">${esc(sp.logo)}</div>
   <div class="kt">${esc(sp.title)}</div><div class="hl" style="color:${A}">${esc(sp.sub)}</div>
   <div class="chips">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('')}</div></div>${wm}`;
+} else if (sp.layout === 'mag2') {   // 매거진 표지형: 위 로고(마스트헤드) · 가운데 음식 · 아래 헤드라인
+  body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gt"></div><div class="gb"></div><div class="frame"></div>
+  <div class="mh"><div class="kick">${esc(sp.kicker || '')}</div><div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}'">${esc(sp.logo)}</div><div class="kt3">${esc(sp.title)}</div></div>
+  <div class="foot"><div class="hl3" style="color:${A}">${esc(sp.sub)}</div><div class="line" style="background:${A}"></div>
+  <div class="chips3">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i>·</i>')}</div></div>${wm}`;
+} else if (sp.layout === 'mag3') {   // 왼쪽 글 기둥형: 음식은 오른쪽, 글은 왼쪽 어두운 면
+  body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gl"></div><div class="frame"></div>
+  <div class="col"><div class="kick">${esc(sp.kicker || '')}</div><div class="logo4" style="font-family:'${sp.logoFont || 'Great Vibes'}'">${esc(sp.logo)}</div><div class="kt3">${esc(sp.title)}</div>
+  <div class="line" style="background:${A};margin:26px 0"></div><div class="hl4" style="color:${A}">${esc(sp.sub)}</div>
+  <div class="list">${(sp.notes || []).map(n => `<div>— ${esc(n)}</div>`).join('')}</div></div>${wm}`;
 } else if (sp.layout === 'collage') {
   body = `<div class="c0" style="${bg(0)}"></div><div class="c1" style="${bg(1)}"></div><div class="c2" style="${bg(2)}"></div>
   <div class="paper"><div class="pl" style="font-family:'${sp.logoFont || 'Great Vibes'}'">${esc(sp.logo)}</div><div class="pt">${esc(sp.title)}</div></div>
@@ -46,6 +56,15 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 .nb{position:absolute;font-family:'Gaegu';font-size:44px;line-height:1.15;color:#3f2b20;background:#fff;padding:14px 22px;border-radius:24px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .n0{right:36px;top:330px;transform:rotate(3deg)}.n1{left:36px;bottom:110px;transform:rotate(-3deg)}.n2{right:40px;bottom:90px;transform:rotate(2deg)}
 .sp{position:absolute;color:#fff;font-size:40px;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.gt{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(rgba(10,6,3,.72),transparent)}.gb{position:absolute;left:0;right:0;bottom:0;height:430px;background:linear-gradient(transparent,rgba(10,6,3,.85))}
+.gl{position:absolute;left:0;top:0;bottom:0;width:640px;background:linear-gradient(90deg,rgba(10,6,3,.86) 45%,transparent)}
+.frame{position:absolute;inset:22px;border:2px solid rgba(255,255,255,.55)}
+.mh{position:absolute;left:0;right:0;top:46px;text-align:center;color:#fff}.kick{font-family:'Playfair Display';font-style:italic;font-size:24px;letter-spacing:6px;color:rgba(255,255,255,.85)}
+.logo3{font-size:118px;line-height:1.05;text-shadow:0 3px 14px rgba(0,0,0,.45)}.kt3{font-family:'Gowun Dodum';font-weight:700;font-size:36px;letter-spacing:3px;color:#fff}
+.foot{position:absolute;left:70px;right:70px;bottom:78px;color:#fff}.hl3{font-family:'Black Han Sans';font-size:92px;line-height:1.05;text-shadow:0 4px 14px rgba(0,0,0,.55)}
+.line{width:90px;height:5px;margin:18px 0 16px}.chips3{font-family:'Gowun Dodum';font-weight:700;font-size:32px;color:#fff}.chips3 i{font-style:normal;margin:0 14px;opacity:.7}
+.col{position:absolute;left:70px;top:90px;width:500px;color:#fff}.logo4{font-size:120px;line-height:1.05;margin:6px 0}.hl4{font-family:'Black Han Sans';font-size:78px;line-height:1.08}
+.list{margin-top:34px;font-family:'Gowun Dodum';font-weight:700;font-size:34px;line-height:1.6}
 .wm{position:absolute;right:26px;bottom:18px;font-family:'Gowun Dodum';font-size:24px;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>${body}</body></html>`;
 (async () => {

@@ -25,7 +25,7 @@ if (sp.layout === 'magazine') {
   ${sp.corner ? `<div class="corner">${esc(sp.corner)}</div>` : ''}
   ${sp.dateline ? `<div class="dl"><span>${esc(sp.dateline[0])}</span><span>${esc(sp.dateline[1])}</span></div>` : ''}
   ${sp.barcode ? `<div class="bc"><div class="bars"></div><div class="bn">${esc(sp.barcode)}</div></div>` : ''}
-  ${sp.footMag ? `<div class="foot" style="--acc:${A}">${sp.quoteTop ? `<div class="fq"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : `<div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div>`}<div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
+  ${sp.footMag ? `<div class="foot" style="--acc:${A}">${sp.quoteTop ? `<div class="fq" style="${sp.quoteFont ? `font-family:'${sp.quoteFont}';font-size:${sp.quoteSize || 34}px` : ''}"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : `<div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div>`}<div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
   <div class="rl"></div><div class="chips6">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i style="color:' + A + '">/</i>')}</div></div>`
   : `<div class="foot"><div class="hl3" style="color:${A}">${esc(sp.sub)}</div><div class="line" style="background:${A}"></div>
   <div class="chips3">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i>·</i>')}</div></div>`}${wm}`;
@@ -55,7 +55,7 @@ if (sp.layout === 'magazine') {
   <div class="sp" style="left:880px;top:60px">✦</div><div class="sp" style="left:60px;top:560px;font-size:30px">✦</div><div class="sp" style="left:980px;top:620px;font-size:26px">✦</div>${wm}`;
 }
 const html = `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Gowun+Dodum&family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&family=Black+Han+Sans&family=Nanum+Brush+Script&family=Yeon+Sung&family=Nanum+Myeongjo:wght@800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&family=Gowun+Dodum&family=Great+Vibes&family=Playfair+Display:ital,wght@1,700&family=Black+Han+Sans&family=Nanum+Brush+Script&family=Yeon+Sung&family=Nanum+Pen+Script&family=Gowun+Batang:wght@700&family=Hi+Melody&family=Song+Myung&family=Poor+Story&family=Nanum+Myeongjo:wght@800&display=block" rel="stylesheet">
 <style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1080px;position:relative;overflow:hidden;background:#222}
 .full{position:absolute;inset:0}.grad{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(15,10,5,.88))}
 .mag{position:absolute;left:60px;right:60px;bottom:70px;color:#fff}.logo{font-size:150px;line-height:1;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.5)}

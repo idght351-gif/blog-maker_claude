@@ -1,0 +1,33 @@
+{
+ "_설명": "새 글 썸네일 견본 (2026-12-01 확정). 복사해서 <가게>_thumb.json으로 저장 → python3 scripts/thumb_cutout.py <설정> → python3 scripts/food_accent.py <누끼.png>로 accent → node automation/thumb_free.js <설정> drafts/thumbs/final/<가게>_썸네일.jpg",
+ "layout": "mag2",
+ "photos": [
+  "../../photos/<가게>/blur/IMG_<대표메뉴>.jpg"
+ ],
+ "focus": [
+  [
+   50,
+   58
+  ]
+ ],
+ "zoom": 122,
+ "logo": "<영문 또는 한글 가게 이름>",
+ "logoFont": "Great Vibes 또는 Nanum Brush Script 또는 Playfair Display",
+ "logoSize": 190,
+ "brand": "<가게 메인 색, 밝게>",
+ "kicker": "",
+ "title": "<지역 업종 가게이름>",
+ "titleTop": true,
+ "corner": "@은똥이의먹보여행",
+ "footMag": true,
+ "quoteTop": true,
+ "quote": "<경험 질문 한마디 그대로>",
+ "hlHtml": "<em><핵심 단어></em> <나머지>",
+ "accent": "<food_accent 결과>",
+ "notes": [
+  "<메뉴1>",
+  "<메뉴2>",
+  "<메뉴3>"
+ ],
+ "cutout": "<가게>_thumb_cut.png"
+}

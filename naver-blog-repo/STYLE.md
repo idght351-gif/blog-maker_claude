@@ -574,6 +574,7 @@
 4. **정보 기준일**: 영업시간 줄 끝에 `(○월 방문 기준, 방문 전 확인 추천)`.
 
 ## 썸네일 (2026-12-01 사용자 결정, 아래 '썸네일 디자인 개정'보다 우선)
+- **최종 확정 (2026-12-01)**: 견본 `drafts/thumbs/marg_M6.jpg`, 설정 틀 `drafts/thumbs/_template.json`. 이미 만든 6개 글 썸네일은 그대로 둠. 누끼 프로그램은 `pip install rembg onnxruntime` (세션마다 처음 한 번, 모델 약 1GB 자동 다운로드).
 - **힉스필드 안 씀 (크레딧 0)**. `node automation/thumb_free.js drafts/thumbs/<가게>_B1.json <출력.jpg>` 로 실제 음식 사진 + 글씨를 얹어 만든다. 견본: `drafts/thumbs/final/`.
 - 형식 = B1 표지형(`layout: "mag2"`) + 아래 잡지 글씨(`footMag: true`):
   - 위: 작은 영문 줄(`kicker`, 예 `MAGOK · ITALIAN`) → 로고(`logo`, 영문 필기체 또는 한글 붓글씨 `Nanum Brush Script`, `logoSize`) → 한글 가게 줄(`title`, 흰색). 영문 줄·로고 색은 **가게 메인 색**(`brand`, 간판·외관 사진 보고 고르고 어두운 배경에서 읽히게 밝게).

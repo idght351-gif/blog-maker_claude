@@ -86,6 +86,7 @@ checks = [
     ("[v5] 이어쓰기(keep) 문단 2개 이하 (T2는 3개)", _keep <= (3 if getattr(m, "TEMPLATE_ID", "") == "T2" else 2), f"{_keep}개"),
     ("[v5] 60자 넘는 줄 20% 이하", _long <= 0.2, f"{_long:.0%}"),
     ("[v5] 감각어(식감·간·향) 3개 이상", _sens >= 3, f"{_sens}개"),
+    ("[v5] 재방문 머리말 있고 별점 문장 없음", "재방문 의사" in body and "별점" not in body, ""),
     ("[v5] 대표 메뉴(MENU_KW) 지정·제목에 포함", bool(_menu) and ns(_menu) in ns(TITLE), _menu or "MENU_KW 없음"),
     ("[v5] 본문 '가게명+대표 메뉴' 2회 이상", _sm >= 2, f"{_sm}회"),
     ("보조 키워드 본문 포함", all(ns(s) in ns(body + TITLE) for s in SUBS), ", ".join(s for s in SUBS if ns(s) not in ns(body + TITLE)) or "모두 포함"),

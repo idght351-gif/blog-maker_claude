@@ -12,7 +12,12 @@ dur = sys.argv[4] if len(sys.argv) > 4 else "4"
 
 
 def run(width):
-    vf = (f"fps=12,scale={width}:-1:flags=lanczos,split[a][b];"
+    # 아이폰 HDR(HLG·PQ) 영상은 그대로 바꾸면 하얗게 날아감 → SDR로 톤매핑 + 사진과 비슷하게 살짝 어둡게 (2026-12-01 사용자 지시)
+    tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                         "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(",")[0]
+    hdr = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
+           "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=brightness=-0.04:contrast=1.06:saturation=0.9,") if tr in ("arib-std-b67", "smpte2084") else ""
+    vf = (f"{hdr}fps=12,scale={width}:-1:flags=lanczos,split[a][b];"
           "[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", start, "-t", dur,
                     "-i", src, "-vf", vf, str(out)], check=True)

@@ -19,6 +19,9 @@ if (sp.layout === 'magazine') {
   body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gt"></div><div class="gb"></div><div class="frame"></div>
   <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''}"><div class="kick">${esc(sp.kicker || '')}</div>${sp.titleTop ? `<div class="kt3" style="margin:0 0 -6px">${esc(sp.title)}</div>` : ''}<div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div>${sp.titleTop ? '' : `<div class="kt3">${esc(sp.title)}</div>`}</div>
   ${sp.cutout ? `<img class="cut" src="${img(sp.cutout)}">` : ''}
+  ${sp.season ? `<div class="season" style="background:${A}">${esc(sp.season)}</div>` : ''}
+  ${sp.sticker ? `<div class="stk" style="background:${A}">${esc(sp.sticker)}</div>` : ''}
+  ${sp.quote ? `<div class="qt"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : ''}
   ${sp.corner ? `<div class="corner">${esc(sp.corner)}</div>` : ''}
   ${sp.dateline ? `<div class="dl"><span>${esc(sp.dateline[0])}</span><span>${esc(sp.dateline[1])}</span></div>` : ''}
   ${sp.barcode ? `<div class="bc"><div class="bars"></div><div class="bn">${esc(sp.barcode)}</div></div>` : ''}
@@ -95,6 +98,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 .bc{position:absolute;right:48px;bottom:200px;background:#fff;padding:6px 8px 3px;opacity:.92}.bars{width:120px;height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}.bn{font-family:monospace;font-size:13px;letter-spacing:2px;color:#111;text-align:center}
 .mh,.foot,.wm{z-index:2}.foot,.wm,.bc{z-index:4}
 .corner{position:absolute;right:46px;top:38px;z-index:4;color:#fff;font-family:'Gowun Dodum';font-weight:800;-webkit-text-stroke:0.6px #fff;font-size:26px;letter-spacing:-0.5px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.season{position:absolute;left:46px;top:34px;z-index:4;font-family:'Gowun Dodum';font-weight:800;font-size:22px;letter-spacing:-0.3px;color:#2b1a10;padding:6px 14px;border-radius:4px}
+.stk{position:absolute;z-index:4;right:58px;top:300px;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Black Han Sans';font-size:36px;line-height:1.1;color:#2b1a10;transform:rotate(10deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qt{position:absolute;z-index:4;right:58px;bottom:250px;width:380px;text-align:right;font-family:'Nanum Myeongjo';font-weight:800;font-size:34px;line-height:1.3;letter-spacing:-1px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.75)}.qt span{font-size:56px;line-height:0;vertical-align:-14px;margin:0 2px}
 .wm{position:absolute;right:26px;bottom:18px;font-family:'Gowun Dodum';font-size:24px;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>${body}</body></html>`;
 (async () => {

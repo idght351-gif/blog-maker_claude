@@ -183,7 +183,7 @@ async function claim(n, store, kind = 'post') {
   if (f.rest !== EMPTY && !pending) throw new Error(`${f.name} 은 빈 폴더가 아닙니다.`);
   const cnt = (await filesIn(f.id)).length;
   if (!cnt) throw new Error(`${f.name} 에 사진이 없습니다.`);
-  await api('PATCH', `/files/${f.id}`, { name: `${n}_${store}${pending ? '_미발행' : ''}`, description: JSON.stringify({ store, kind, claimedAt: new Date().toISOString() }) });
+  await api('PATCH', `/files/${f.id}`, { name: `${n}_${store}${pending ? '_미발행' : ''}`, description: JSON.stringify({ store: store.replace(/_미발행$/, ''), kind, claimedAt: new Date().toISOString() }) });
   log(`${f.name} → ${n}_${store} (파일 ${cnt}개)`);
 }
 
@@ -248,7 +248,7 @@ async function clear(n, force) {
   const f = await byNum(n);
   if (f.rest === EMPTY) { log(`${f.name}: 이미 빈 폴더`); return; }
   const j = jobGet(f);
-  const hint = (j && j.titleHint) || f.rest;
+  const hint = ((j && j.titleHint) || f.rest).replace(/_미발행$/, '');   // 폴더 이름의 _미발행 꼬리는 빼고 찾음
   if (j && j.kind === 'receipt') force = true;   // 이미 발행된 예전 글 → 발행 확인 생략
   const t = force ? null : await published(hint);
   if (!t && !force) { log(`${f.name}: 블로그에서 "${hint}" 발행 글을 아직 못 찾았어요 → 지우지 않음 (발행 직후면 몇 분 뒤 다시)`); return false; }

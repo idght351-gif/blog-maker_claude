@@ -580,7 +580,7 @@
   - 가운데: 대표 메뉴 사진, 음식이 위·아래 글씨와 안 겹치게 `focus`로 위치 조정.
   - 아래: 영문 코너 이름(`footKick`, 예 `Noodle Story`) → 흰색 명조 헤드라인 두 줄(`hlHtml`, 핵심 단어 하나만 `<em>`으로 강조색 `accent`) → 가는 선 → 메뉴 줄 3개(`notes`, `/`로 구분).
 - 2026-12-01 추가: 음식이 로고 앞에 오게 겹침 (`python3 scripts/thumb_cutout.py <설정.json>` → `cutout`, 김·투명 유리잔처럼 누끼가 어색하면 생략), 한글 가게 줄은 로고 위(`titleTop`), 워터마크 `@은똥이의먹보여행`을 오른쪽 아래 대신 오른쪽 위로 (`corner: "@은똥이의먹보여행"`, 흰색 굵게, 자간 좁게). 호수 줄·바코드는 넣지 않음. 견본: `drafts/thumbs/marg_M6.json`.
-- 2026-12-01 추가 (사용자 선택): ① 한마디 인용구 `quote` (경험 질문 답 그대로, 오른쪽 아래 명조) ② 아래 영문 줄에 숫자 (`footKick`, 예 `3 Menus · Italian Dining`) ③ 강조색 `accent`는 음식 누끼에서 뽑음 (`python3 scripts/food_accent.py <누끼.png>`, 너무 어두우면 노랑 `#f6c453`). 계절 띠·동그란 스티커는 넣지 않음.
+- 2026-12-01 추가 (사용자 선택): ① 한마디 인용구 `quote` 한 줄을 헤드라인 바로 위에 (`quoteTop: true`, 경험 질문 답 그대로, 영문 줄 대신) ② 헤드라인은 한 줄 (`hlHtml`, 핵심 단어만 `<em>`) ③ 강조색 `accent`는 음식 누끼에서 뽑음 (`python3 scripts/food_accent.py <누끼.png>`, 너무 어두우면 노랑 `#f6c453`). 계절 띠·동그란 스티커는 넣지 않음.
 - 문구는 제목과 경험 질문 답에서만. 사진은 자르거나 꾸미지 않고 위치만 조정.
 - **글 맨 위 대표 사진 자리에는 썸네일을 넣는다 (2026-12-01 사용자 지시).** 글쓰기 순서: 썸네일 먼저 만들기 → build 파일에 `THUMB_FILE = "drafts/thumbs/final/<가게>_썸네일.jpg"`, `B` 첫 블록 `("img", ["THUMB"])` → `python3 scripts/make_upload.py drafts/build_<가게>.py drafts/<가게>_upload` → make_spec3 → write_draft3. 대표 메뉴 사진은 본문 첫 소제목 아래 등에 따로 넣어 사용자 사진은 그대로 전부 들어가게 한다.
 - 이미 임시저장한 글에 나중에 넣을 때만 `add_thumb.js <제목 문구> <썸네일.jpg>` (맨 위에 넣고 대표 사진 지정).

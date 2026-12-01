@@ -21,11 +21,11 @@ if (sp.layout === 'magazine') {
   ${sp.cutout ? `<img class="cut" src="${img(sp.cutout)}">` : ''}
   ${sp.season ? `<div class="season" style="background:${A}">${esc(sp.season)}</div>` : ''}
   ${sp.sticker ? `<div class="stk" style="background:${A}">${esc(sp.sticker)}</div>` : ''}
-  ${sp.quote ? `<div class="qt"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : ''}
+  ${sp.quote && !sp.quoteTop ? `<div class="qt"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : ''}
   ${sp.corner ? `<div class="corner">${esc(sp.corner)}</div>` : ''}
   ${sp.dateline ? `<div class="dl"><span>${esc(sp.dateline[0])}</span><span>${esc(sp.dateline[1])}</span></div>` : ''}
   ${sp.barcode ? `<div class="bc"><div class="bars"></div><div class="bn">${esc(sp.barcode)}</div></div>` : ''}
-  ${sp.footMag ? `<div class="foot" style="--acc:${A}"><div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div><div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
+  ${sp.footMag ? `<div class="foot" style="--acc:${A}">${sp.quoteTop ? `<div class="fq"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : `<div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div>`}<div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
   <div class="rl"></div><div class="chips6">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i style="color:' + A + '">/</i>')}</div></div>`
   : `<div class="foot"><div class="hl3" style="color:${A}">${esc(sp.sub)}</div><div class="line" style="background:${A}"></div>
   <div class="chips3">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i>·</i>')}</div></div>`}${wm}`;
@@ -101,6 +101,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 .season{position:absolute;left:46px;top:34px;z-index:4;font-family:'Gowun Dodum';font-weight:800;font-size:22px;letter-spacing:-0.3px;color:#2b1a10;padding:6px 14px;border-radius:4px}
 .stk{position:absolute;z-index:4;right:58px;top:300px;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Black Han Sans';font-size:36px;line-height:1.1;color:#2b1a10;transform:rotate(10deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .qt{position:absolute;z-index:4;right:58px;bottom:250px;width:380px;text-align:right;font-family:'Nanum Myeongjo';font-weight:800;font-size:34px;line-height:1.3;letter-spacing:-1px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.75)}.qt span{font-size:56px;line-height:0;vertical-align:-14px;margin:0 2px}
+.fq{font-family:'Nanum Myeongjo';font-weight:800;font-size:34px;letter-spacing:-1px;color:#fff;margin-bottom:10px;text-shadow:0 3px 10px rgba(0,0,0,.75)}.fq span{font-size:52px;line-height:0;vertical-align:-12px;margin:0 3px}
 .wm{position:absolute;right:26px;bottom:18px;font-family:'Gowun Dodum';font-size:24px;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>${body}</body></html>`;
 (async () => {

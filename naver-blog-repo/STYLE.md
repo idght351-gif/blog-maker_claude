@@ -579,6 +579,7 @@
   - 위: 작은 영문 줄(`kicker`, 예 `MAGOK · ITALIAN`) → 로고(`logo`, 영문 필기체 또는 한글 붓글씨 `Nanum Brush Script`, `logoSize`) → 한글 가게 줄(`title`, 흰색). 영문 줄·로고 색은 **가게 메인 색**(`brand`, 간판·외관 사진 보고 고르고 어두운 배경에서 읽히게 밝게).
   - 가운데: 대표 메뉴 사진, 음식이 위·아래 글씨와 안 겹치게 `focus`로 위치 조정.
   - 아래: 영문 코너 이름(`footKick`, 예 `Noodle Story`) → 흰색 명조 헤드라인 두 줄(`hlHtml`, 핵심 단어 하나만 `<em>`으로 강조색 `accent`) → 가는 선 → 메뉴 줄 3개(`notes`, `/`로 구분).
+- 2026-12-01 추가: 음식이 로고 앞에 오게 겹침 (`python3 scripts/thumb_cutout.py <설정.json>` → `cutout`, 김·투명 유리잔처럼 누끼가 어색하면 생략), 한글 가게 줄은 로고 위(`titleTop`), 오른쪽 위에 `corner: "은똥이의 먹보여행"` (로고와 같은 `brand` 색). 호수 줄·바코드는 넣지 않음. 견본: `drafts/thumbs/marg_M5.json`.
 - 문구는 제목과 경험 질문 답에서만. 사진은 자르거나 꾸미지 않고 위치만 조정.
 - **글 맨 위 대표 사진 자리에는 썸네일을 넣는다 (2026-12-01 사용자 지시).** 글쓰기 순서: 썸네일 먼저 만들기 → build 파일에 `THUMB_FILE = "drafts/thumbs/final/<가게>_썸네일.jpg"`, `B` 첫 블록 `("img", ["THUMB"])` → `python3 scripts/make_upload.py drafts/build_<가게>.py drafts/<가게>_upload` → make_spec3 → write_draft3. 대표 메뉴 사진은 본문 첫 소제목 아래 등에 따로 넣어 사용자 사진은 그대로 전부 들어가게 한다.
 - 이미 임시저장한 글에 나중에 넣을 때만 `add_thumb.js <제목 문구> <썸네일.jpg>` (맨 위에 넣고 대표 사진 지정).

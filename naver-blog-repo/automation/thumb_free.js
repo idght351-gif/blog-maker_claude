@@ -19,6 +19,7 @@ if (sp.layout === 'magazine') {
   body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gt"></div><div class="gb"></div><div class="frame"></div>
   <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''}"><div class="kick">${esc(sp.kicker || '')}</div>${sp.titleTop ? `<div class="kt3" style="margin:0 0 -6px">${esc(sp.title)}</div>` : ''}<div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div>${sp.titleTop ? '' : `<div class="kt3">${esc(sp.title)}</div>`}</div>
   ${sp.cutout ? `<img class="cut" src="${img(sp.cutout)}">` : ''}
+  ${sp.corner ? `<div class="corner" style="color:${sp.brand || '#fff'}">${esc(sp.corner)}</div>` : ''}
   ${sp.dateline ? `<div class="dl"><span>${esc(sp.dateline[0])}</span><span>${esc(sp.dateline[1])}</span></div>` : ''}
   ${sp.barcode ? `<div class="bc"><div class="bars"></div><div class="bn">${esc(sp.barcode)}</div></div>` : ''}
   ${sp.footMag ? `<div class="foot" style="--acc:${A}"><div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div><div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
@@ -93,6 +94,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 .dl{position:absolute;left:44px;right:44px;top:36px;display:flex;justify-content:space-between;font-family:'Playfair Display';font-style:italic;font-weight:700;font-size:20px;letter-spacing:4px;color:rgba(255,255,255,.9);z-index:3}
 .bc{position:absolute;right:48px;bottom:200px;background:#fff;padding:6px 8px 3px;opacity:.92}.bars{width:120px;height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}.bn{font-family:monospace;font-size:13px;letter-spacing:2px;color:#111;text-align:center}
 .mh,.foot,.wm{z-index:2}.foot,.wm,.bc{z-index:4}
+.corner{position:absolute;right:46px;top:38px;z-index:4;font-family:'Gowun Dodum';font-weight:700;font-size:26px;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .wm{position:absolute;right:26px;bottom:18px;font-family:'Gowun Dodum';font-size:24px;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>${body}</body></html>`;
 (async () => {

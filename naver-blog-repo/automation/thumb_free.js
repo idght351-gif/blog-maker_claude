@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const [specFile, out] = process.argv.slice(2); const sp = JSON.parse(fs.readFileSync(specFile, 'utf8'));
 const root = path.dirname(path.resolve(specFile));
-const img = (p) => 'data:image/jpeg;base64,' + fs.readFileSync(path.resolve(root, p)).toString('base64');
+const img = (p) => 'data:image/' + (p.endsWith('.png') ? 'png' : 'jpeg') + ';base64,' + fs.readFileSync(path.resolve(root, p)).toString('base64');
 const P = sp.photos.map(img), F = sp.focus || [], A = sp.accent || '#f2c14e';
 const bg = (i) => `background:url(${P[i]}) ${(F[i] || [50, 50]).map(v => v + '%').join(' ')}/cover no-repeat`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
@@ -17,7 +17,10 @@ if (sp.layout === 'magazine') {
   <div class="chips">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('')}</div></div>${wm}`;
 } else if (sp.layout === 'mag2') {   // 매거진 표지형: 위 로고(마스트헤드) · 가운데 음식 · 아래 헤드라인
   body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gt"></div><div class="gb"></div><div class="frame"></div>
-  <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''}"><div class="kick">${esc(sp.kicker || '')}</div><div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div><div class="kt3">${esc(sp.title)}</div></div>
+  <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''}"><div class="kick">${esc(sp.kicker || '')}</div>${sp.titleTop ? `<div class="kt3" style="margin:0 0 -6px">${esc(sp.title)}</div>` : ''}<div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div>${sp.titleTop ? '' : `<div class="kt3">${esc(sp.title)}</div>`}</div>
+  ${sp.cutout ? `<img class="cut" src="${img(sp.cutout)}">` : ''}
+  ${sp.dateline ? `<div class="dl"><span>${esc(sp.dateline[0])}</span><span>${esc(sp.dateline[1])}</span></div>` : ''}
+  ${sp.barcode ? `<div class="bc"><div class="bars"></div><div class="bn">${esc(sp.barcode)}</div></div>` : ''}
   ${sp.footMag ? `<div class="foot" style="--acc:${A}"><div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div><div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
   <div class="rl"></div><div class="chips6">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i style="color:' + A + '">/</i>')}</div></div>`
   : `<div class="foot"><div class="hl3" style="color:${A}">${esc(sp.sub)}</div><div class="line" style="background:${A}"></div>
@@ -86,6 +89,10 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 .fk{font-family:'Playfair Display';font-style:italic;font-weight:700;font-size:30px;letter-spacing:5px;margin-bottom:8px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .hl6{font-family:'Nanum Myeongjo';font-weight:800;font-size:80px;line-height:1.1;letter-spacing:-2px;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.6)}.hl6 em{font-style:normal;color:var(--acc)}
 .rl{height:1.5px;background:rgba(255,255,255,.7);margin:22px 0 14px}.chips6{font-family:'Gowun Dodum';font-weight:700;font-size:28px;letter-spacing:1px;color:rgba(255,255,255,.95)}.chips6 i{font-style:normal;margin:0 14px}
+.cut{position:absolute;z-index:3;left:0;top:0;width:1080px;height:1080px;filter:contrast(1.04) saturate(1.06)}
+.dl{position:absolute;left:44px;right:44px;top:36px;display:flex;justify-content:space-between;font-family:'Playfair Display';font-style:italic;font-weight:700;font-size:20px;letter-spacing:4px;color:rgba(255,255,255,.9);z-index:3}
+.bc{position:absolute;right:48px;bottom:200px;background:#fff;padding:6px 8px 3px;opacity:.92}.bars{width:120px;height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}.bn{font-family:monospace;font-size:13px;letter-spacing:2px;color:#111;text-align:center}
+.mh,.foot,.wm{z-index:2}.foot,.wm,.bc{z-index:4}
 .wm{position:absolute;right:26px;bottom:18px;font-family:'Gowun Dodum';font-size:24px;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>${body}</body></html>`;
 (async () => {

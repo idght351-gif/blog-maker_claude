@@ -25,7 +25,7 @@ if (sp.layout === 'magazine') {
   ${sp.corner ? `<div class="corner">${esc(sp.corner)}</div>` : ''}
   ${sp.dateline ? `<div class="dl"><span>${esc(sp.dateline[0])}</span><span>${esc(sp.dateline[1])}</span></div>` : ''}
   ${sp.barcode ? `<div class="bc"><div class="bars"></div><div class="bn">${esc(sp.barcode)}</div></div>` : ''}
-  ${sp.footMag ? `<div class="foot" style="--acc:${A}">${sp.quoteTop ? `<div class="fq" style="${sp.quoteFont ? `font-family:'${sp.quoteFont}';font-size:${sp.quoteSize || 34}px` : ''}"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : `<div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div>`}<div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
+  ${sp.footMag ? `<div class="foot" style="--acc:${A}">${sp.quoteTop ? `<div class="fq" style="${sp.quoteFont ? `font-family:'${sp.quoteFont}';font-size:${sp.quoteSize || 34}px` : `font-family:'Song Myung';font-size:36px`}"><span style="color:${A}">“</span>${esc(sp.quote)}<span style="color:${A}">”</span></div>` : `<div class="fk" style="color:${A}">${esc(sp.footKick || 'THE REVIEW')}</div>`}<div class="hl6">${sp.hlHtml || esc(sp.sub)}</div>
   <div class="rl"></div><div class="chips6">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i style="color:' + A + '">/</i>')}</div></div>`
   : `<div class="foot"><div class="hl3" style="color:${A}">${esc(sp.sub)}</div><div class="line" style="background:${A}"></div>
   <div class="chips3">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('<i>·</i>')}</div></div>`}${wm}`;

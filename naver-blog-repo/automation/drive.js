@@ -246,7 +246,7 @@ async function copyShares(fromId, toId) {
 
 async function clear(n, force) {
   const f = await byNum(n);
-  if (f.rest === EMPTY) { log(`${f.name}: 이미 빈 폴더`); return; }
+  if (f.rest === EMPTY && !(force && (await filesIn(f.id)).length)) { log(`${f.name}: 이미 빈 폴더`); return; }   // --force면 이름이 빈폴더여도 사진이 있으면 비움
   const j = jobGet(f);
   const hint = ((j && j.titleHint) || f.rest).replace(/_미발행$/, '');   // 폴더 이름의 _미발행 꼬리는 빼고 찾음
   if (j && j.kind === 'receipt') force = true;   // 이미 발행된 예전 글 → 발행 확인 생략

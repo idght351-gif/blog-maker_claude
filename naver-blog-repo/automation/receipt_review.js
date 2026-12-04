@@ -62,8 +62,13 @@ let step = 0;
     await hit.click(); await sleep(4000);
     await dump('search_pick');
   }
+  // 2026-12-04: 같은 영수증으로 이미 인증만 되고 리뷰는 안 쓴 경우(status=checkedIn) → '리뷰 쓰기'로 이어감
+  if (page.url().includes('status=checkedIn')) {
+    const w = page.locator('button').filter({ hasText: '리뷰 쓰기' });
+    if (await w.count()) { await w.first().click(); await sleep(6000); await dump('checkedin_write'); console.log('RESUME_URL', page.url()); }
+  }
   const body = await page.innerText('body');
-  if (!body.replace(/\s+/g, '').toLowerCase().includes(STORE.replace(/\s+/g, '').toLowerCase())) {   // 대소문자 무시 (BHC/bhc)
+  if (!page.url().includes('review') && !body.replace(/\s+/g, '').toLowerCase().includes(STORE.replace(/\s+/g, '').toLowerCase())) {   // 대소문자 무시 (BHC/bhc)
     console.log(`⚠️ 화면에서 "${STORE}"를 찾지 못했습니다. 인식 결과를 확인하세요.`);
     await b.close(); process.exit(2);
   }
@@ -84,6 +89,8 @@ let step = 0;
     await dump('place_ok'); console.log('RESUME_URL', page.url());
   }
   }
+  // 2026-12-04: 리뷰 화면(별점 버튼)이 늦게 뜨는 경우가 잦음 → 최대 25초 기다림
+  await page.locator('button[aria-label$="점"]').first().waitFor({ timeout: 25000 }).catch(() => {}); await sleep(1500);
   // 이후 단계는 화면 구조를 확인하며 채워 나간다 (아래 STEPS).
   // 앱 설치 안내가 뜨면 모바일 웹으로 계속
   const web = page.locator('button').filter({ hasText: '모바일 웹으로 볼게요' });

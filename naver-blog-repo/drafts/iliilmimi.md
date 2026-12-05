@@ -66,6 +66,8 @@
 
 ![IMG_135506](../photos/iliilmimi/blur/IMG_135506.jpg) ![IMG_135625](../photos/iliilmimi/blur/IMG_135625.jpg)
 
+![IMG_135512](../photos/iliilmimi/blur/IMG_135512.jpg)
+
 중소벤처기업부에서 받은 **백년가게 확인서**도 액자로 걸려 있었답니다. 🏆
 
 확인서에는 2023년 11월 20일에 백년가게로 선정됐다고 적혀 있었죠.

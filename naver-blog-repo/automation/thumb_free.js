@@ -16,7 +16,7 @@ if (sp.layout === 'magazine') {
   <div class="kt">${esc(sp.title)}</div><div class="hl" style="color:${A}">${esc(sp.sub)}</div>
   <div class="chips">${(sp.notes || []).map(n => `<span>${esc(n)}</span>`).join('')}</div></div>${wm}`;
 } else if (sp.layout === 'mag2') {   // 매거진 표지형: 위 로고(마스트헤드) · 가운데 음식 · 아래 헤드라인
-  body = `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div><div class="gt"></div><div class="gb"></div><div class="frame"></div>
+  body = `${sp.fit === 'contain' ? `<div class="full" style="${bg(0)};filter:blur(28px) brightness(.7);transform:scale(1.15)"></div><div class="full" style="background:url(${P[0]}) center/contain no-repeat"></div>` : `<div class="full" style="${bg(0)};${sp.zoom ? `background-size:${sp.zoom}%` : ''}"></div>`}<div class="gt"></div><div class="gb"></div><div class="frame"></div>
   <div class="mh" style="${sp.brand ? `--brand:${sp.brand}` : ''}"><div class="kick">${esc(sp.kicker || '')}</div>${sp.titleTop ? `<div class="kt3" style="margin:0 0 -6px">${esc(sp.title)}</div>` : ''}<div class="logo3" style="font-family:'${sp.logoFont || 'Great Vibes'}';${sp.logoSize ? `font-size:${sp.logoSize}px` : ''}">${esc(sp.logo)}</div>${sp.titleTop ? '' : `<div class="kt3">${esc(sp.title)}</div>`}</div>
   ${sp.cutout ? `<img class="cut" src="${img(sp.cutout)}">` : ''}
   ${sp.season ? `<div class="season" style="background:${A}">${esc(sp.season)}</div>` : ''}

@@ -148,13 +148,9 @@ const BODY = '.se-component.se-text .se-text-paragraph';
   try {
     const outside = fr.locator('.se-component.se-text .se-text-paragraph.se-text-paragraph-align-center');
     for (let g = 0; g < 60 && await outside.count(); g++) { await outside.first().click(); await sleep(200); await align('왼쪽 정렬'); }
-    const qs = fr.locator('.se-component.se-quotation:not(.se-l-quotation_underline):not([class*="quotation_postit"])');
+    const qs = fr.locator('.se-component.se-quotation:not(.se-l-quotation_underline)');   // 매장 정보 상자(인용구5)도 가운데 정렬 카드
     for (let i = 0; i < await qs.count(); i++) { const ps = qs.nth(i).locator('.se-text-paragraph');
       for (let j = 0; j < await ps.count(); j++) { if (/align-center/.test(await ps.nth(j).getAttribute('class'))) continue; await ps.nth(j).click(); await sleep(200); await align('가운데 정렬'); } }
-    // 2026-12-08: 매장 정보 상자(인용구5 포스트잇)는 안쪽 줄을 모두 왼쪽 정렬
-    const info = fr.locator('.se-component.se-quotation[class*="quotation_postit"] .se-text-paragraph.se-text-paragraph-align-center');
-    for (let g = 0; g < 20 && await info.count(); g++) { await info.first().click(); await sleep(200); await align('왼쪽 정렬'); }
-    if (spec.ops.some(o => o.t === 'quote' && o.style === 5)) console.log('매장 정보 상자:', await fr.locator('.se-component.se-quotation[class*="quotation_postit"]').count(), '개, 가운데 남은 줄', await info.count());
     console.log('정렬 완료');
   } catch (e) { console.log('정렬 실패:', e.message.slice(0, 80)); }
 

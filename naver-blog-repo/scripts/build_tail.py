@@ -135,7 +135,7 @@ h1{{font-size:22px;line-height:1.45;margin:0 0 10px;text-wrap:balance}}
 hr{{border:0;border-top:1px solid var(--line);margin:36px 0}}
 .tags{{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px}}
 .tag{{color:var(--accent);font-size:14px}}
-.info{{border:3px solid #d5d5d5;padding:22px 26px;margin:26px auto;max-width:460px;line-height:2;position:relative}}
+.info{{border:3px solid #d5d5d5;padding:22px 26px;text-align:center;margin:26px auto;max-width:460px;line-height:2;position:relative}}
 .info:after{{content:"";position:absolute;right:-3px;bottom:-3px;border-style:solid;border-width:0 0 34px 34px;border-color:transparent transparent #fff #c4c4c4}}
 .place{{border:1px solid var(--line);border-radius:8px;padding:12px;margin:20px 0;color:var(--muted)}}
 </style>

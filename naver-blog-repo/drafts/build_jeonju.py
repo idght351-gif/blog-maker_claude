@@ -48,14 +48,11 @@ B = [
     ("p", "빨간 글씨로 '출입문'이라고 적힌 유리문으로 들어가면 된답니다. 🚪"),
     ("p", "문에는 '24시간 포장합니다'라는 안내가 붙어 있었죠."),
     ("p", "옆 유리에도 '뼈해장국', '포장됨' 글씨가 큼직하게 붙어 있더라고요."),
-    ("p", "🏠 상호: 전주감자탕뼈해장국", {"b": 1}),
-    ("p", "🗺 주소: 서울 강서구 강서로5길 10, 1층 (영수증 기준)", {"b": 1}),
-    ("p", "⏰ 영업: 24시간 (출입문 안내·다른 후기 기준)", {"b": 1}),
-    ("p", "🚗 주차: 전용 주차장 없음 (다른 후기 기준)", {"b": 1}),
-    ("p", "다른 분들 후기를 보니 까치산역에서 가까워 걸어가기 좋대요. 🚇"),
-    ("p", "까치산 맛집 중에서도 역 근처라 찾아가기 편한 편이랍니다."),
-    ("p", "따로 주차할 곳이 없다는 후기가 많아서 대중교통을 추천드려요."),
-    ("p", "12/6(일) 저녁 6시쯤 방문 기준이랍니다."),
+    ("info", ["📌 매장 정보", "🏠 상호: 전주감자탕뼈해장국", "🗺 주소: 서울 강서구 강서로5길 10, 1층", "🚇 위치: 까치산역 근처",
+              "⏰ 영업: 24시간", "🚗 주차: 전용 주차장 없음", "📅 방문: 12/6(일) 저녁 6시쯤"]),
+    ("p", "까치산역에서 가까워서 걸어가기 편한 곳이에요. 🚇"),
+    ("p", "까치산 맛집 중에서도 역 근처라 찾아가기 쉬운 편이랍니다."),
+    ("p", "가게 전용 주차장은 없으니 대중교통을 추천드려요."),
     ("p", "매장은 [[B:거의 만석]]이었는데, 저희는 기다리지 않고 바로 앉았답니다! 🙌"),
 
     ("hq", "🏠 30년 전통 감자탕집 / 셀프 반찬바"),
@@ -66,7 +63,7 @@ B = [
     ("p", "일요일 저녁인데도 테이블마다 손님이 정말 꽉 차 있었죠. 👨‍👩‍👧"),
     ("p", "테이블마다 삼삼오오 둘러앉은 손님들로 북적였어요."),
     ("p", "벽에는 달력이랑 메뉴판, 선풍기가 걸려 있어서 동네 오래된 식당 느낌이 물씬 나더라고요."),
-    ("p", "후기를 보니 [[B:30년 전통]]의 오래된 감자탕집이래요. 🏅"),
+    ("p", "이 자리에서 [[B:30년 넘게]] 감자탕과 뼈해장국을 끓여 온 오래된 집이랍니다. 🏅"),
     ("img", ["0739"]),
     ("p", "주방 위에는 노란 바탕의 '포장해 드립니다' 현수막이 크게 걸려 있답니다. 🥡"),
     ("p", "현수막 아래에는 국내산 돼지 뼈만 쓴다는 문구가 적혀 있죠. 🐷"),
@@ -237,6 +234,8 @@ def build_html():
             parts.append(f'<div class="q"><span class="mk">❝</span>{"<br>".join(rich(x.strip()) for x in blk[1].split("/"))}<span class="mk">❞</span></div>')
         elif k == "hb":
             parts.append(f'<p class="p b" style="margin-top:36px">{rich(blk[1])}</p>')
+        elif k == "info":
+            parts.append('<div class="info">' + "<br>".join((f"<b>{rich(r)}</b>" if i == 0 else rich(r)) for i, r in enumerate(blk[1])) + '</div>')
         elif k == "hr":
             parts.append('<hr>')
         elif k == "place":
@@ -280,6 +279,8 @@ h1{{font-size:22px;line-height:1.45;margin:0 0 10px;text-wrap:balance}}
 hr{{border:0;border-top:1px solid var(--line);margin:36px 0}}
 .tags{{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px}}
 .tag{{color:var(--accent);font-size:14px}}
+.info{{border:3px solid #d5d5d5;padding:22px 26px;margin:26px auto;max-width:460px;line-height:2;position:relative}}
+.info:after{{content:"";position:absolute;right:-3px;bottom:-3px;border-style:solid;border-width:0 0 34px 34px;border-color:transparent transparent #fff #c4c4c4}}
 .place{{border:1px solid var(--line);border-radius:8px;padding:12px;margin:20px 0;color:var(--muted)}}
 </style>
 <div class="wrap">
@@ -316,6 +317,8 @@ def build_md():
             out.append(f"> 💬 {blk[1]}")
         elif k in ("h", "hq", "hl", "hb"):
             out.append(f"### {blk[1]}")
+        elif k == "info":
+            out.append("> " + "  \n> ".join(blk[1]))
         elif k == "hr":
             out.append("---")
         elif k == "place":

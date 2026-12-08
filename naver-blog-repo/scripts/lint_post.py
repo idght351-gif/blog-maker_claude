@@ -12,7 +12,7 @@ plain, EMO = m.plain, m.EMO
 ns = lambda s: s.replace(" ", "")
 
 paras = [b for b in B if b[0] == "p"]
-lines = [l for b in paras for l in plain(b[1]).split("\n") if l.strip()]
+lines = [l for b in paras for l in plain(b[1]).split("\n") if l.strip()] + [plain(r) for b in B if b[0] == "info" for r in b[1]]
 body = "\n".join(lines)
 text_first = next(plain(b[1]) for b in paras if not plain(b[1]).startswith("["))
 imgs = [n for b in B if b[0] == "img" for n in b[1]]
@@ -59,7 +59,7 @@ import json as _json
 from pathlib import Path as _P
 TID = getattr(m, "TEMPLATE_ID", "")
 _log = _P(__file__).resolve().parent.parent / "data" / "template_log.json"
-_recent = [x["template"] for x in (_json.loads(_log.read_text()) if _log.exists() else [])][-2:]
+_recent = [x["template"] for x in (_json.loads(_log.read_text()) if _log.exists() else []) if x.get("store") != getattr(m, "STORE", None)][-2:]   # 다시 쓰는 글은 자기 기록 제외
 _store = getattr(m, "STORE", "")
 _menu = getattr(m, "MENU_KW", "")
 _sens = len(set(re.findall(r"바삭|쫄깃|쫀득|부드러|촉촉|탱글|꾸덕|고소|담백|삼삼|짭짤|칼칼|얼큰|매콤|새콤|달달|진하|깔끔|느끼|육즙|불맛|불향|향긋|시원|아삭|폭신|크리미|묵직|쫀쫀|구수|산미", body)))
@@ -134,6 +134,8 @@ multi_color = [plain(b[1])[:15] for b in paras if len(set(INL.findall(b[1]))) > 
 long_spans = [t for k, t in re.findall(r"\[\[(r|g):(.+?)\]\]", str([b[1] for b in paras])) if not 2 <= len(t) <= 15]
 has_video = any(b[0] == "video" for b in B)
 
+_hearsay = re.findall(r"[^\n]{0,8}(?:후기(?:를|에서|에|들을|들에)?\s*(?:보니|보면|따르면)|다른\s*(?:분들|사람들?)의?\s*후기|후기\s*기준|(?:라|다)는\s*후기|후기가\s*많|(?<!그)[가-힣](?:대|래)요(?=[\s.!~,]|$))", body + "\n" + TITLE)
+_loose_info = [plain(b[1])[:12] for b in B if b[0] == "p" and re.match(r"^(🏠\s*상호|🗺\s*주소|⏰\s*영업|🚗\s*주차)", plain(b[1]))]
 checks += [
     ("글이 사진으로 시작 (대표 사진)", first_is_img, ""),
     ("[v5] 맨 위 대표 사진 = 썸네일 (THUMB_FILE + (\"img\", [\"THUMB\"]))", bool(getattr(m, "THUMB_FILE", None)) and B[0] == ("img", ["THUMB"]), getattr(m, "THUMB_FILE", "없음")),
@@ -153,6 +155,10 @@ checks += [
     ("광고 티 특수문자(⭕❌★■📢) 없음", not re.search("[⭕❌★■📢]", body + TITLE), ", ".join(sorted(set(re.findall("[⭕❌★■📢]", body + TITLE)))) or "OK"),
     ("[AI티] 템플릿 문구 없음", not tmpl, ", ".join(tmpl) or "OK"),
     ("빨강·초록 강조 2~15자", not long_spans, ", ".join(s[:12] for s in long_spans[:3]) or "OK"),
+    # 2026-12-08 사용자 지시: 조사한 정보는 '다른 후기를 보니 ~래요'처럼 전해 들은 말투로 쓰지 않고 직접 알아본 듯이 쓴다
+    ("[출처] '후기를 보니'·'~래요' 같은 전해 들은 말투 없음", not _hearsay, ", ".join(_hearsay[:3]) or "OK"),
+    # 2026-12-08 사용자 지시: 상호·주소·영업·주차는 본문 사이에 두지 않고 ("info", [...]) 매장 정보 상자(인용구5)로
+    ("[정보] 매장 정보는 info 상자로 (본문 줄에 🏠 상호·🗺 주소 없음)", not _loose_info and any(b[0] == "info" for b in B), ", ".join(_loose_info[:2]) or ("OK" if any(b[0] == "info" for b in B) else "info 상자 없음")),
 ]
 warns = [("클립 영상 1개 (사진 촬영 시 영상도 찍어야 함)", has_video)]
 

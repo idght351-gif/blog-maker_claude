@@ -80,6 +80,14 @@ for blk in m.B:
         rows = [(blk[1], True)] + [(it[0], bool(it[1].get("b"))) if isinstance(it, tuple) else (it, False) for it in blk[2]]
         add_html("".join(para(rich(t), b) for t, b in rows) + EMPTY, [m.plain(t) for t, _ in rows])
         k = "p"   # 다음 사진 앞 간격은 일반 문단과 같게
+    elif k == "info":
+        # 매장 정보 상자 (2026-12-08 사용자 지시: 상호·주소·영업·주차가 본문 사이에 툭 나오지 않게 따로 구분)
+        # 네이버 인용구5(포스트잇 상자). 앞뒤 빈 문단을 넣어야 안쪽 줄이 모두 왼쪽 정렬로 들어감 (첫·끝 문단만 가운데 정렬됨)
+        rows = blk[1]
+        add_html(EMPTY * 2, [])
+        ops.append({"t": "quote", "style": 5, "center": False,
+                    "html": EMPTY + "".join(para(rich(r), i == 0) for i, r in enumerate(rows)) + EMPTY})
+        lines.extend(m.plain(r) for r in rows)
     elif k in QUOTE:
         txt = blk[1]
         if k in ("h", "hq", "hl"): add_html(EMPTY * 4, [])   # 소제목 앞 빈 줄 (1줄은 인용구가 차지)

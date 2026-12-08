@@ -69,7 +69,7 @@ node automation/qr_login.js
 | 3. 영상 → GIF | `python3 scripts/make_gif.py <영상> <출력.gif> [시작초] [길이초]` | 3~4초, 720px |
 | 4. 가게 조사 | 네이버 검색 상위 블로그 10개 (`data/research/<가게>/`) | 빈 정보는 2개 이상 글에서 겹치는 내용만 |
 | 5. 키워드 | `python3 scripts/keyword_volume.py "지역 맛집" "지역 업종"` | 검색광고 API 월간 검색수 (키 없으면 자동완성) |
-| 6. 초안 작성 | `drafts/build_<가게>.py` (쿠로카메 파일을 복사해서 시작) | `python3 drafts/build_<가게>.py` → 미리보기 HTML |
+| 6. 초안 작성 | `drafts/build_<가게>.py` = 설정·`B`·`TAGS` + `scripts/build_tail.py` 내용 | `python3 drafts/build_<가게>.py` → 미리보기 HTML. 매장 정보는 `("info", [...])` 상자로 (STYLE ④) |
 | 7. 규칙 점검 | `python3 scripts/lint_post.py drafts/build_<가게>.py` | 27개 항목 통과까지 수정 |
 | 7-1. 썸네일 | `node automation/thumb_free.js drafts/thumbs/<가게>_B1.json drafts/thumbs/final/<가게>_썸네일.jpg` | 크레딧 0. 글 맨 위 대표 사진 자리에 넣음 (`THUMB_FILE`) |
 | 7-2. 사진 준비 | `python3 scripts/make_upload.py drafts/build_<가게>.py drafts/<가게>_upload` | 1600px, 맨 위는 썸네일 |

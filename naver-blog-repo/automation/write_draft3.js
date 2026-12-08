@@ -23,6 +23,11 @@ const BODY = '.se-component.se-text .se-text-paragraph';
   await page.goto('https://blog.naver.com/seoeunjin13?Redirect=Write&', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(10000);
   let fr = page.frame('mainFrame');
+  // 2026-12-08: 이어쓰기로 연 글에 본문 글 칸이 하나도 없으면(인용구만 남은 글 등) 제목 끝에서 Enter로 글 칸을 만든 뒤 클릭
+  const bodyClick = async () => {
+    if (!(await fr.locator(BODY).count())) { await fr.locator('.se-title-text').first().click(); await page.keyboard.press('End'); await page.keyboard.press('Enter'); await sleep(1200); }
+    await fr.locator(BODY).first().click();
+  };
   // 이어쓰기 창: 취소를 누르면 그 글이 지워지므로, 이어쓰기로 열어 내 시험 글인지 확인
   if (await fr.locator('.se-popup-button-cancel').count()) {
     await fr.locator('.se-popup-button-confirm').first().click(); await sleep(4000);
@@ -41,7 +46,13 @@ const BODY = '.se-component.se-text .se-text-paragraph';
     } else {
     console.log('이전 시험 글 → 비우고 다시 입력');
     await fr.locator('.se-title-text').first().click(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete');
-    await fr.locator(BODY).first().click(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete'); await sleep(1500);
+    await bodyClick(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete'); await sleep(1500);
+    for (let k = 0; k < 5 && await fr.locator('.se-component:not(.se-documentTitle):not(.se-text)').count(); k++) {   // 글 칸 말고 남은 인용구·사진 등은 하나씩 지움
+      const c = fr.locator('.se-component:not(.se-documentTitle):not(.se-text)').first();
+      await c.click({ position: { x: 5, y: 5 }, force: true }); await sleep(500);
+      const del = c.locator('button:has-text("삭제")'); if (await del.count()) await del.first().click({ force: true }); else await page.keyboard.press('Delete');
+      await sleep(800);
+    }
     }
   }
   const help = fr.locator('.se-help-panel-close-button'); if (await help.count()) { await help.first().click().catch(() => {}); await sleep(500); }
@@ -70,7 +81,7 @@ const BODY = '.se-component.se-text .se-text-paragraph';
   console.log('제목:', gotTitle === spec.title ? '정상' : '불일치 → ' + gotTitle);
 
   // 본문
-  await fr.locator(BODY).first().click(); await sleep(500);
+  await bodyClick(); await sleep(500);
   await align('왼쪽 정렬');   // 새 글 기본 정렬이 가운데로 남아 있는 경우 대비
   let n = 0, placeOk = false;
   for (const op of spec.ops) {

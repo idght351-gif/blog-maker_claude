@@ -160,6 +160,30 @@ checks += [
     # 2026-12-08 사용자 지시: 상호·주소·영업·주차는 본문 사이에 두지 않고 ("info", [...]) 매장 정보 상자(인용구5)로
     ("[정보] 매장 정보는 info 상자로 (본문 줄에 🏠 상호·🗺 주소 없음)", not _loose_info and any(b[0] == "info" for b in B), ", ".join(_loose_info[:2]) or ("OK" if any(b[0] == "info" for b in B) else "info 상자 없음")),
 ]
+# (2026-12-14 사용자 지시) 스토리: 섹션마다 궁금증 → 답, 관찰 문장 나열 금지 (STYLE '스토리·말투')
+_secs, _cur = [], None
+for b in B:
+    if b[0] == "hr": _cur = None; continue
+    if b[0] in ("h", "hq", "hl", "hb"):
+        _cur = {"h": plain(b[1]), "p": []}; _secs.append(_cur)
+    elif b[0] == "p" and _cur is not None: _cur["p"].append(plain(b[1]))
+_secs = [x for x in _secs if not re.search("좋았던|아쉬운|재방문", x["h"])]
+_q = sum(1 for x in _secs if "?" in x["h"] or any("?" in t for t in x["p"][:2])) / max(1, len(_secs))
+_run = _mx = 0
+_OBS = re.compile(r"(있[어었더답죠]|있다|보[이였인여]|놓여|붙어|담겨|올라가)[가-힣 ]*$")
+for b in B:
+    if b[0] != "p": continue
+    for x in re.split(r"(?<=[.!?~])\s+", EMO.sub("", plain(b[1])).strip()):
+        x = x.rstrip(".!?~ ")
+        if not x: continue
+        _run = _run + 1 if _OBS.search(x) else 0
+        _mx = max(_mx, _run)
+_conn = len(re.findall(r"근데|그래서|그러니까|그 답은|덕분에|그럼|알고 보니|그런데|그랬더니", body))
+checks += [
+    ("[스토리] 섹션 첫머리 궁금증(?) 60% 이상", _q >= 0.6, f"{_q:.0%}"),
+    ("[스토리] 관찰 문장(~있어요·보였어요) 3줄 넘게 연속 없음", _mx <= 3, f"최대 {_mx}줄 연속"),
+    ("[스토리] 이음말(근데·그래서·그 답은 등) 5회 이상", _conn >= 5, f"{_conn}회"),
+]
 warns = [("클립 영상 1개 (사진 촬영 시 영상도 찍어야 함)", has_video)]
 
 fails = 0

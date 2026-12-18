@@ -20,6 +20,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // 체크박스는 ID 로그인 탭에만 있으므로 거기서 켜고, QR 탭 폼에도 nvlong=on을 넣어 보낸다.
     await page.locator('label.login_stay').click({ timeout: 3000 }).catch(() => {});
     await page.getByRole('link', { name: 'QR 코드 로그인' }).first().click();
+    // 2026-12-18: 네이버가 QR 탭에 'QR 코드 만들기' 버튼을 먼저 눌러야 QR이 나오게 바뀜
+    await sleep(1500);
+    await page.getByRole('button', { name: /QR 코드 만들기|QR코드 만들기/ }).first().click({ timeout: 5000 })
+      .catch(() => page.getByText('QR 코드 만들기', { exact: true }).first().click({ timeout: 5000 }).catch(() => {}));
     await page.waitForSelector('canvas, img[src*="qr"], [class*="qr"] img', { timeout: 15000 }).catch(() => {});
     const keep = await page.evaluate(() => {
       let n = 0;

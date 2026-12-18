@@ -33,6 +33,12 @@ node automation/qr_login.js
 ```
 `.state/shots/qr.png`에 QR 화면이 저장됩니다 → 휴대폰 **네이버 앱 → 검색창 옆 렌즈 → QR 스캔** → 화면에 나온 숫자 선택. 로그인 상태는 `.state/naver-state.json`에 저장되고 이후 모든 스크립트가 이걸 씁니다.
 
+### 서로이웃 신청 수락
+```bash
+node automation/accept_buddies.js "새그룹2"
+```
+받은 서로이웃 신청을 모두 수락하고 지정한 이웃 그룹에 넣습니다 (그룹 이름은 수락 창의 그룹선택 목록 그대로).
+
 ### 구글 드라이브 연결 (Drive API, 처음 한 번)
 1. https://console.cloud.google.com → 새 프로젝트 → **API 및 서비스 → 라이브러리 → Google Drive API 사용**
 2. **OAuth 동의 화면**: 외부(External), 앱 이름 아무거나, 테스트 사용자에 본인 구글 계정 추가
